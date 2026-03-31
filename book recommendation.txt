@@ -1,0 +1,29 @@
+PROJE ADI: 📚 NLP Tabanlı Akıllı Kitap Öneri ve İçerik Analizi Sistemi 🤓
+
+UYGULAMA LİNKİ (Hugging Face): https://huggingface.co/spaces/zeynepptkn/Book-recommender-AI
+
+PROJE ÖZETİ: 📖 Bu çalışma, kitapların yapılandırılmamış metin içeriklerini (kitap isimleri, türler ve açıklamalar) analiz ederek okurlara ilgi alanlarına en uygun yeni eserleri önermek amacıyla geliştirilmiştir. Doğal Dil İşleme (NLP) teknikleri kullanılarak; kitaplar arasındaki anlamsal bağlar ve içerik benzerlikleri matematiksel bir düzleme taşınmıştır. Proje, seçilen bir kitabın "ruhuna" ve konusuna en yakın 5 benzer kitabı saniyeler içinde tespit eden yapay zeka tabanlı bir öneri motoru sunar.
+
+KULLANILAN MODELLER:
+
+TF-IDF Vectorization (Metin Vektörleştirme): 🧮 Kitap içeriklerindeki kelimelerin sıklığını ve önemini (Term Frequency-Inverse Document Frequency) analiz ederek her kitabı benzersiz bir sayısal vektöre dönüştürmek için kullanılmıştır.
+Cosine Similarity (Kosinüs Benzerliği): 📏 Bu sayısal vektörler arasındaki açısal benzerliği hesaplayarak, kitapların birbirine ne kadar yakın olduğunu (0 ile 1 arası skor) belirleyen temel algoritmadır.
+
+Veri Ön İşleme (Preprocessing):
+
+Text Normalization & Cleaning: 🧹 Veri setindeki metinler küçük harfe çevrilmiş (lower), gereksiz boşluklar ve noktalama işaretleri temizlenerek modelin tutarlılığı artırılmıştır.
+Feature Combination: 🖇️ Kitap ismi ve içerik bilgileri gibi farklı sütunlar birleştirilerek modelin her kitap için daha geniş bir bağlamdan (context) öğrenmesi sağlanmıştır.
+
+ÖNEMLİ SONUÇLAR:
+
+Model Başarısı: 🏆 Yapılan testlerde (örneğin index 10-20), sistemin sadece kelime benzerliğine değil, anlamsal bütünlüğe odaklandığı; aynı serideki veya benzer temadaki kitapları başarıyla eşleştirdiği gözlemlenmiştir. 📊 Analizler sonucunda elde edilen yüksek kosinüs benzerliği skorları, NLP tabanlı yaklaşımın kitap içeriklerini anlamlandırmada yüksek başarı gösterdiğini kanıtlamıştır.
+
+NOTLAR:
+
+Arayüz: 🎨 Streamlit kütüphanesi ile hazırlanan interaktif arayüz sayesinde; kullanıcılar listeden bir kitap seçip, yapay zekanın önerdiği benzer kitapları ve benzerlik oranlarını grafiksel analizlerle görebilmektedir.
+
+Canlı Dağıtım: ☁️ Eğitilen model ve veri seti joblib ile paketlenmiş (book_data.pkl, similarity_matrix.pkl) ve Hugging Face Spaces üzerinde global erişime açılmıştır.
+
+Hazırlayan: Zeynep Tekin 
+
+Tarih: 26.03.2026 
